@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ហ្គេមទាយលេខសម្ងាត់ V2</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a; /* ប្តូរផ្ទៃខាងក្រោយទៅជាពណ៌ងងឹតបែបហ្គេម */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .game-container {
+            background-color: #1e293b; /* ពណ៌ប្រអប់ហ្គេមងងឹតស្អាត */
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 2px solid #7c3aed; /* ថែមខ្សែបន្ទាត់ជុំវិញពណ៌ស្វាយ */
+        }
+        h1 { color: #a78bfa; } /* ចំណងជើងពណ៌ស្វាយខ្ចី */
+        input {
+            padding: 12px;
+            width: 100px;
+            font-size: 20px;
+            text-align: center;
+            border: 2px solid #475569;
+            background-color: #334155;
+            color: white;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        button {
+            padding: 12px 24px;
+            background-color: #7c3aed; /* ប្តូរទៅជាពណ៌ស្វាយ */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { 
+            background-color: #6d28d9; /* ពណ៌ស្វាយចាស់ពេលដាក់ម៉ៅស៍ពីលើ */
+            transform: scale(1.05); /* រីកធំបន្តិចពេលដាក់ម៉ៅស៍ពីលើ */
+        }
+        #message {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #attempts {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>🎮 ហ្គេមទាយលេខ V2</h1>
+        <p>ខ្ញុំបានលាក់លេខមួយចន្លោះពី <b style="color: #f59e0b;">១ ដល់ ១០០</b>។</p>
+        
+        <input type="number" id="guessInput" min="1" max="100" placeholder="លេខ?">
+        <br>
+        <button onclick="checkGuess()">ពិនិត្យមើល</button>
+
+        <p id="message"></p>
+        <p id="attempts">ចំនួនដងដែលបានទាយ៖ <span id="count">0</span> ដង</p>
+    </div>
+
+    <script>
+        // ១. ប្តូរការបង្កើតលេខសម្ងាត់រ៉េនដឹមឱ្យទៅជា ១ ដល់ ១០០
+        const secretNumber = Math.floor(Math.random() * 100) + 1;
+        
+        // បង្កើត Variable មួយសម្រាប់រាប់ចំនួនដង
+        let guessCount = 0;
+        
+        function checkGuess() {
+            const userGuess = document.getElementById("guessInput").value;
+            const messageElement = document.getElementById("message");
+            const countElement = document.getElementById("count");
+
+            // បើអ្នកលេងមិនទាន់វាយលេខទេ មិនឱ្យដើរទៅមុខឡើយ
+            if (userGuess == "") {
+                messageElement.innerText = "⚠️ សូមវាយបញ្ចូលលេខមុនចុច!";
+                messageElement.style.color = "#f59e0b";
+                return;
+            }
+
+            // រាល់ពេលចុច គឺបូកចំនួនដងថែម ១
+            guessCount++;
+            countElement.innerText = guessCount;
+
+            // ប្រព័ន្ធពិនិត្យលក្ខខណ្ឌ
+            if (userGuess == secretNumber) {
+                messageElement.innerText = "🎉 ត្រឹមត្រូវហើយ! លេខនោះគឺ " + secretNumber + " (អ្នកទាយត្រូវនៅដងទី " + guessCount + ")";
+                messageElement.style.color = "#10b981"; // ពណ៌បៃតង
+            } else if (userGuess > secretNumber) {
+                messageElement.innerText = "📉 ខុសហើយ! លេខសម្ងាត់គឺ តូចជាង ហ្នឹង។";
+                messageElement.style.color = "#ef4444"; // ពណ៌ក្រហម
+            } else if (userGuess < secretNumber) {
+                messageElement.innerText = "📈 ខុសហើយ! លេខសម្ងាត់គឺ ធំជាង ហ្នឹង។";
+                messageElement.style.color = "#ef4444"; // ពណ៌ក្រហម
+            }
+        }
+    </script>
+
+</body>
+</html>
